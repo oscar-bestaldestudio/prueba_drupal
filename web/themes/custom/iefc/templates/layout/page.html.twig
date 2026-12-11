@@ -1,0 +1,35 @@
+{# Estructura principal. La sidebar se muestra solo si contiene bloques. #}
+<div class="iefc-site">
+  <header class="iefc-header">
+    <div class="iefc-container">
+      {{ page.header }}
+    </div>
+  </header>
+
+  <div class="iefc-container iefc-body">
+    {% if page.breadcrumb %}
+      <div class="iefc-breadcrumb">{{ page.breadcrumb }}</div>
+    {% endif %}
+
+    {{ page.highlighted }}
+    {{ page.help }}
+
+    <div class="iefc-layout{{ page.sidebar_first ? ' iefc-layout--with-sidebar' : '' }}">
+      <main id="main-content" class="iefc-main" tabindex="-1">
+        {{ page.content }}
+      </main>
+
+      {% if page.sidebar_first %}
+        <aside class="iefc-sidebar" aria-label="{{ 'Sidebar'|t }}">
+          {{ page.sidebar_first }}
+        </aside>
+      {% endif %}
+    </div>
+  </div>
+
+  <footer class="iefc-footer">
+    <div class="iefc-container">
+      {{ page.footer }}
+    </div>
+  </footer>
+</div>
